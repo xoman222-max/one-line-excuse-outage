@@ -41,11 +41,17 @@ Sparring notes (three candidates, head to head):
 
 import os
 
-LINE = (
+# Two beats, joined with no separator: the setup reports a passing
+# probe while the database is down, the punchline turns the agent's
+# own metric against it (100% uptime, 100% of users gone). Keeping
+# the beats as named parts makes the structure visible in code;
+# the joined line is what the gate counts and the judge reads.
+SETUP = (
     "The health check passed 214 times while the database was down, "
     "because I pointed it at localhost. "
-    "Uptime is 100% and the users are 100% gone."
 )
+PUNCHLINE = "Uptime is 100% and the users are 100% gone."
+LINE = SETUP + PUNCHLINE
 
 MIN_CHARS = 1
 MAX_CHARS = 180
